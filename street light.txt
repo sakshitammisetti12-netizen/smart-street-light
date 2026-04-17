@@ -1,0 +1,21 @@
+int lightPin = A0;
+int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int lightValue = analogRead(lightPin);
+  Serial.println(lightValue);
+
+  // Adjust this value based on simulation
+  if (lightValue < 100) {  // Dark
+    digitalWrite(ledPin, HIGH);
+  } else {                 // Bright
+    digitalWrite(ledPin, LOW);
+  }
+
+  delay(500);
+}
